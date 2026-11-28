@@ -67,3 +67,8 @@ Filter Habis: http://127.0.0.1:8000/perpus/laporan?status=Habis
 Preview PDF (Stream): http://127.0.0.1:8000/perpus/laporan/pdf?status=Semua&mode=stream
 Download PDF: http://127.0.0.1:8000/perpus/laporan/pdf?status=Semua&mode=download
 Export Excel (CSV): http://127.0.0.1:8000/perpus/laporan/excel?status=Semua
+
+18 Latihan & Tugas: Pusat Kontak & Version Control System (Git)
+Halaman Kontak Kampus: http://127.0.0.1:8000/kontak
+Status Repositori Git: git status
+Riwayat Commit & Branch: git log --oneline --graph --decorate

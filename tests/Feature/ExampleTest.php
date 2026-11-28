@@ -16,4 +16,12 @@ class ExampleTest extends TestCase
 
         $response->assertStatus(200);
     }
+
+    public function test_halaman_kontak_dapat_diakses(): void
+    {
+        $response = $this->get('/kontak');
+
+        $response->assertStatus(200);
+        $response->assertSee('Pusat Kontak & Layanan Informasi Kampus');
+    }
 }
