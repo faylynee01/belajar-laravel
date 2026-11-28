@@ -22,6 +22,7 @@ class ExampleTest extends TestCase
         $response = $this->get('/kontak');
 
         $response->assertStatus(200);
-        $response->assertSee('Pusat Kontak & Layanan Informasi Kampus');
+        $response->assertSee('Pusat Kontak');
+        $response->assertSee('Alamat Kampus Utama');
     }
 }
