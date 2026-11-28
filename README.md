@@ -1,59 +1,97 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal Akademik & E-Perpustakaan Universitas (Belajar Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web modern berbasis framework **Laravel 11** dan database **MySQL** yang dibangun sebagai implementasi pembelajaran komprehensif mata kuliah Pemrograman Web.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 👤 Identitas Pengembang
+- **Nama Mahasiswa**: Firman Alfa Rezy
+- **NIM**: 231011403306
+- **Program Studi**: Teknik Informatika
+- **Email**: firmanalfarezy4@gmail.com
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🚀 Fitur Aplikasi Berdasarkan Modul Pembelajaran
 
-## Learning Laravel
+1. **Pertemuan 13: MVC & Routing Dasar**
+   - Katalog Mata Kuliah (`/matakuliah`, `/matakuliah/{kode}`) dengan penanganan error 404.
+   - Direktori Laboratorium (`/laboratorium`, `/laboratorium/status/{status}`) dengan filter ketersediaan.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+2. **Pertemuan 14: Autentikasi & Multi-Role Middleware**
+   - Portal Akademik (`/register`, `/login`, `/dashboard`) dengan proteksi role `admin` dan `mahasiswa`.
+   - E-Perpustakaan (`/perpus/register`, `/perpus/login`, `/perpus/dashboard`) dengan role `pustakawan` dan `anggota`.
+   - Middleware `CekRole` untuk membatasi hak akses halaman.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+3. **Pertemuan 15: RESTful API & Frontend Fetch API**
+   - API Data Mahasiswa (`/api/mahasiswa`) mendukung metode GET, POST, PUT, DELETE.
+   - API Katalog Koleksi Buku (`/api/buku`).
+   - Konsumen API interaktif berbasis JavaScript `fetch()` di `/client-mahasiswa` dan `/perpus/katalog-api`.
 
-## Laravel Sponsors
+4. **Pertemuan 16: Error Handling, Logging, & Unit Testing**
+   - Validasi logika transaksi peminjaman buku perpustakaan.
+   - Pencatatan log kesalahan otomatis ke `storage/logs/laravel.log`.
+   - Pengujian otomatis unit & feature testing menggunakan PHPUnit (`php artisan test`).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+5. **Pertemuan 17: Pelaporan, Export PDF & Excel, serta Cetak Langsung**
+   - Laporan Kas Keuangan Himpunan Mahasiswa (`/laporan`).
+   - Laporan Inventaris Koleksi Buku E-Perpustakaan (`/perpus/laporan`).
+   - Fitur Filter Kategori / Status secara dinamis.
+   - Ekspor dokumen resmi PDF via `barryvdh/laravel-dompdf` (preview tab & download).
+   - Ekspor Excel (.csv) berbasis UTF-8 BOM ramah Microsoft Excel.
+   - Fitur cetak langsung (`window.print()`) dengan CSS `@media print`.
 
-### Premium Partners
+6. **Pertemuan 18: Pusat Layanan Informasi & Pengelolaan Git**
+   - Halaman Pusat Kontak & Layanan Kampus (`/kontak`).
+   - Pengelolaan kode menggunakan Git branching, merging, dan publikasi repositori GitHub.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## 🛠️ Panduan Instalasi & Menjalankan Proyek
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Kloning Repositori
+```bash
+git clone https://github.com/USERNAME/belajar-laravel.git
+cd belajar-laravel
+```
 
-## Code of Conduct
+### 2. Instal Dependensi
+```bash
+composer install
+npm install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 3. Konfigurasi Lingkungan (.env)
+Salin `.env.example` menjadi `.env` lalu sesuaikan koneksi database MySQL:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=belajar_laravel
+DB_USERNAME=root
+DB_PASSWORD=
+```
+Generate Application Key:
+```bash
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+### 4. Migrasi Database & Seeder
+Pastikan MySQL di XAMPP telah aktif, kemudian jalankan migrasi tabel:
+```bash
+php artisan migrate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Menjalankan Server Lokal
+```bash
+php artisan serve
+```
+Akses aplikasi melalui browser di: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 🧪 Pengujian Otomatis
+Jalankan perintah berikut pada terminal untuk memverifikasi seluruh unit & feature test:
+```bash
+php artisan test
+```
